@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>日影庭院 · AP3 光照实验</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="MV.js"></script>
+<script defer src="initShaders.js"></script>
+<script defer src="webgl-utils.js"></script>
+<script defer src="scene.js"></script><script defer src="shaders.js"></script>
+<script defer src="renderer.js"></script><script defer src="ui.js"></script>
+</head>
+<body>
+<header><span class="mark" aria-hidden="true">✺</span><div><div class="eyebrow">AP3 / LIGHTING STUDY</div><h1>日影庭院</h1></div><button id="reset">重置实验</button></header>
+<main>
+<section class="stage" aria-label="庭院视图">
+<canvas id="view" aria-label="可旋转与拾取的三维庭院"></canvas>
+<div class="stage-top"><span id="left-label">Phong</span><span id="right-label" hidden>Toon</span></div>
+<div id="divider" hidden></div>
+<div class="stage-bottom">拖动旋转 <b>·</b> 滚轮缩放 <b>·</b> 单击拾取</div>
+<div id="error" role="alert" hidden></div>
+</section>
+<aside aria-label="实验控制">
+<section><h2>光照分量</h2>
+<div class="seg" id="presets"><button data-mask="7">全开</button><button data-mask="1">环境</button><button data-mask="2">漫反射</button><button data-mask="4">镜面</button></div>
+<div class="checks"><label><input type="checkbox" id="ambient" checked>环境</label><label><input type="checkbox" id="diffuse" checked>漫反射</label><label><input type="checkbox" id="specular" checked>镜面</label></div>
+</section>
+<section><h2>材质 <span id="selected" aria-live="polite">石砖地面</span></h2>
+<label class="field">编辑物体 <select id="object"></select></label>
+<div id="material"></div></section>
+<section><h2>阴影贴图</h2><label class="field">显示方向光阴影<input id="shadow" type="checkbox" checked></label>
+<div id="shadow-controls"></div>
+<label class="field">贴图分辨率<select id="resolution"><option>256</option><option>512</option><option selected>1024</option><option>2048</option></select></label>
+</section>
+<section><h2>着色对比</h2><label class="field">Phong / Toon 并排<input id="compare" type="checkbox"></label>
+<label class="field">显示环境反射<input id="reflection" type="checkbox" checked></label></section>
+</aside>
+</main>
+<footer>交互式计算机图形学 <b>·</b> WebGL 2.0</footer>
+</body></html>
+
